@@ -1,0 +1,7 @@
+﻿venv/
+__pycache__/
+*.pyc
+*.db
+instance/
+additional_exercises/2/static/uploads/*
+!additional_exercises/2/static/uploads/.gitkeep
