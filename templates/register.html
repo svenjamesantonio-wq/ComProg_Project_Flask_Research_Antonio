@@ -1,10 +1,46 @@
-{% extends 'base.html' %}
-{% block content %}
-<h2>Register</h2>
-<form method="POST">
-    {{ form.hidden_tag() }}
-    {{ form.email.label }} {{ form.email() }}<br>
-    {{ form.password.label }} {{ form.password() }}<br>
-    {{ form.submit() }}
-</form>
-{% endblock %}
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sign Up — AQU-01</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <span class="auth-badge">AQU-01 • New Account</span>
+    <h1>Sign Up</h1>
+    <p class="auth-sub">Create an account for the AQU-01 water quality dashboard.</p>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+          <div class="flash-msg">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="field-group">
+        {{ form.email.label }}
+        {{ form.email() }}
+        {% for err in form.email.errors %}<span class="err-text">{{ err }}</span>{% endfor %}
+      </div>
+      <div class="field-group">
+        {{ form.password.label }}
+        {{ form.password() }}
+        {% for err in form.password.errors %}<span class="err-text">{{ err }}</span>{% endfor %}
+      </div>
+      {% if form.confirm_password is defined %}
+      <div class="field-group">
+        {{ form.confirm_password.label }}
+        {{ form.confirm_password() }}
+        {% for err in form.confirm_password.errors %}<span class="err-text">{{ err }}</span>{% endfor %}
+      </div>
+      {% endif %}
+      <button type="submit" class="auth-btn">Create Account</button>
+    </form>
+    <div class="auth-links">
+      Already registered? <a href="{{ url_for('login') }}">Sign In</a>
+    </div>
+  </div>
+</body>
+</html>

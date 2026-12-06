@@ -1,20 +1,10 @@
-<!-- templates/students.html -->
-{% extends 'base.html' %}
-{% block title %}Students{% endblock %}
+﻿{% extends "base.html" %}
+{% block title %}Protected Workspace — AQU-01{% endblock %}
 {% block content %}
-
-<h2>Student List</h2>
-<form method="POST" action="{{ url_for('add_student') }}">
-    <input type="text" name="name" placeholder="Full Name" required>
-    <input type="email" name="email" placeholder="Email" required>
-    <button type="submit">Add Student</button>
-</form>
-
-<ul>
-    {% for student in students %}
-        <li>{{ student.full_name }} ({{ student.email }}) -
-            <a href="{{ url_for('delete_student', id=student.id) }}">Delete</a>
-        </li>
-    {% endfor %}
-</ul>
+<div class="card">
+  <h1>Protected Workspace &amp; Dataset Overview</h1>
+  <p>You are signed in as <strong>{{ current_user.email }}</strong>.</p>
+  <p>Use the button below to view the full Station3 statistical summary, three static charts, and two Play/Pause animations.</p>
+  <a class="btn" href="{{ url_for('analytics') }}">Go to AQU-01 Analytics</a>
+</div>
 {% endblock %}

@@ -1,0 +1,87 @@
+{
+  "topic_id": "AQU-01",
+  "project_title": "Anoxic Event Prediction in Aquaculture Water Quality Monitoring",
+  "station_selected": "Station3",
+  "total_filtered_rows": 10367,
+  "date_start": "2022-01-02 00:00:00",
+  "date_end": "2023-12-01 23:40:00",
+  "group_column": "label",
+  "ddof_convention": "Sample variance and sample standard deviation use ddof=1; Fisher skewness uses bias=False.",
+  "descriptive_do": {
+    "n": 10367,
+    "unit": "mg/L",
+    "mean": 11.76268781506974,
+    "median": 9.6069204,
+    "sample_std_ddof1": 6.518751982130417,
+    "sample_var_ddof1": 42.494127404529245,
+    "iqr": 10.581941,
+    "min": 0.0,
+    "max": 25.49759,
+    "skewness_fisher": 0.5651528491133081
+  },
+  "descriptive_temp": {
+    "n": 10367,
+    "unit": "deg C",
+    "mean": 29.654150888746987,
+    "median": 29.61366012,
+    "sample_std_ddof1": 7.609864948076089,
+    "sample_var_ddof1": 57.91004452795709,
+    "iqr": 10.747212920000003,
+    "min": 14.50038,
+    "max": 45.4995,
+    "skewness_fisher": 0.09007779583564449
+  },
+  "temp_do_pearson_r": 0.009776295880170243,
+  "temp_do_p_value": 0.31958493035756813,
+  "comparison_test": "Welch's t-test (DO across groups)",
+  "comparison_stat": -32.00464038442718,
+  "comparison_p_value": 5.706450663819908e-213,
+  "pipeline_audit": {
+    "raw_rows": 74758,
+    "raw_columns": 11,
+    "missing_before_cleaning": {
+      "station": 0,
+      "Date": 0,
+      "Time": 51,
+      "DO": 0,
+      "TEMP": 0
+    },
+    "station_filter": "Station3",
+    "rows_before_station_filter": 74758,
+    "rows_after_station_filter": 25461,
+    "invalid_timestamps": 15094,
+    "numeric_conversion_failures": {
+      "NITRATE(PPM)": 0,
+      "PH": 0,
+      "AMMONIA(mg/l)": 0,
+      "TEMP": 0,
+      "DO": 0,
+      "TURBIDITY": 0,
+      "MANGANESE(mg/l)": 0,
+      "label": 0
+    },
+    "final_cleaned_rows": 10367,
+    "duplicates_removed": 0,
+    "missing_after_cleaning": {
+      "DO": 0,
+      "TEMP": 0,
+      "timestamp": 0
+    },
+    "do_iqr_bounds": {
+      "q1": 6.523764,
+      "q3": 17.105705,
+      "iqr": 10.581941,
+      "lower": -9.3491475,
+      "upper": 32.9786165
+    },
+    "do_outliers_flagged": 0,
+    "temp_iqr_bounds": {
+      "q1": 24.160539999999997,
+      "q3": 34.90775292,
+      "iqr": 10.747212920000003,
+      "lower": 8.039720619999994,
+      "upper": 51.02857230000001
+    },
+    "temp_outliers_flagged": 0
+  }
+}

@@ -1,6 +1,11 @@
-{% extends 'base.html' %}
+﻿{% extends "base.html" %}
+{% block title %}Home — AQU-01{% endblock %}
 {% block content %}
-<h2>Hello, I am Sven James M. Antonio!</h2>
-<p>Welcome to my Flask Activity 10 web page.</p>
-<p>Section: BSECE-1B</p>
+<div class="card">
+  <h1>AQU-01: Anoxic Event Prediction</h1>
+  <p><strong>Student:</strong> Antonio (TUPM-26-1833) | <strong>Topic ID:</strong> AQU-01 (Pillar 3: Aquaculture &amp; Hydrobiology)</p>
+  <p><strong>Dataset:</strong> Station3 water quality monitoring dataset (2022–2023).</p>
+  <p>This application provides user authentication, a reproducible Python data pipeline, statistical summaries, three static charts, and two interactive Play/Pause animations.</p>
+  <a class="btn" href="{{ url_for('analytics') }}">Open AQU-01 Analytics</a>
+</div>
 {% endblock %}

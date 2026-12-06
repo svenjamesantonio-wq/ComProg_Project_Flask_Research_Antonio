@@ -1,7 +1,10 @@
-<!-- templates/about.html -->
-{% extends 'base.html' %}
-{% block title %}About{% endblock %}
+﻿{% extends "base.html" %}
+{% block title %}About — AQU-01{% endblock %}
 {% block content %}
-<h2>About This App</h2>
-<p>This Flask app demonstrates user login, database integration, and template rendering.</p>
+<div class="card">
+  <h1>About &amp; Methodology</h1>
+  <p><strong>Topic ID:</strong> AQU-01 — Anoxic Event Prediction using Station3 water quality data.</p>
+  <p><strong>Pipeline:</strong> Loads the dataset, filters to Station3, standardizes timestamps and numeric fields, cleans missing/duplicate records, flags IQR outliers, computes NumPy/SciPy statistics, and exports tables, static PNGs, and interactive Plotly animations.</p>
+  <p><strong>Limitations:</strong> Observational sensor data from Station3 reflects statistical associations and threshold comparisons rather than proven causation or real-time field deployment.</p>
+</div>
 {% endblock %}

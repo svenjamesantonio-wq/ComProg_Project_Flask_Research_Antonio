@@ -1,10 +1,39 @@
-{% extends 'base.html' %}
-{% block content %}
-<h2>Login</h2>
-<form method="POST">
-    {{ form.hidden_tag() }}
-    {{ form.email.label }} {{ form.email() }}<br>
-    {{ form.password.label }} {{ form.password() }}<br>
-    {{ form.submit() }}
-</form>
-{% endblock %}
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sign In — AQU-01</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <span class="auth-badge">AQU-01 • Station3</span>
+    <h1>Sign In</h1>
+    <p class="auth-sub">Access the Anoxic Event Prediction analytics dashboard.</p>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+          <div class="flash-msg">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="field-group">
+        {{ form.email.label }}
+        {{ form.email() }}
+        {% for err in form.email.errors %}<span class="err-text">{{ err }}</span>{% endfor %}
+      </div>
+      <div class="field-group">
+        {{ form.password.label }}
+        {{ form.password() }}
+        {% for err in form.password.errors %}<span class="err-text">{{ err }}</span>{% endfor %}
+      </div>
+      <button type="submit" class="auth-btn">Sign In</button>
+    </form>
+    <div class="auth-links">
+      Need an account? <a href="{{ url_for('register') }}">Sign Up</a> | <a href="{{ url_for('home') }}">Home</a>
+    </div>
+  </div>
+</body>
+</html>

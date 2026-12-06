@@ -1,0 +1,16 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Signed Out — AQU-01</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body class="auth-body">
+  <div class="auth-card" style="text-align: center;">
+    <span class="auth-badge">Session Ended</span>
+    <h1>You Have Signed Out</h1>
+    <p class="auth-sub">Your AQU-01 session is closed. Sign in again to access protected analytics.</p>
+    <a href="{{ url_for('login') }}" class="auth-btn" style="display: inline-block; text-decoration: none; box-sizing: border-box;">Return to Sign In</a>
+  </div>
+</body>
+</html>
